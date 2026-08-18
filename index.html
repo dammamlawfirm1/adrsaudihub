@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التحكيم والتسويات | دور التحكيم في حماية الاستثمارات</title>
+    <!-- Google Fonts: Cairo & Tajawal for High-End Arabic Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0d3b36;
+            --primary-light: #164e48;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --bg-sand: #fbf9f5;
+            --bg-sand-dark: #f0ece1;
+            --text-dark: #06201e;
+            --text-muted: #526563;
+            --white: #ffffff;
+            --shadow-sm: 0 4px 6px -1px rgba(13, 59, 54, 0.05), 0 2px 4px -1px rgba(13, 59, 54, 0.03);
+            --shadow-md: 0 10px 25px -5px rgba(13, 59, 54, 0.08), 0 8px 10px -6px rgba(13, 59, 54, 0.08);
+            --shadow-lg: 0 20px 35px -10px rgba(13, 59, 54, 0.12);
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: var(--bg-sand);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px auto;
+        }
+
+        /* 1. Sticky Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            background-color: rgba(251, 249, 245, 0.92);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--bg-sand-dark);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-cta {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 10px 24px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-cta:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* 2. Dynamic Hero Section */
+        .hero {
+            padding: 160px 0 100px 0;
+            background: linear-gradient(135deg, var(--bg-sand) 0%, var(--bg-sand-dark) 100%);
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(245, 158, 11, 0.15);
+            color: var(--accent-hover);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 24px;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1.25;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--text-dark);
+            padding: 14px 32px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 14px 32px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* 3. Quick Stats & Achievements Grid */
+        .stats-section {
+            padding: 60px 0;
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-card {
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 600;
+        }
+
+        /* 4. Platform Overview / Editorial Mission */
+        .mission-section {
+            padding: 100px 0;
+        }
+
+        .mission-card {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 50px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--bg-sand-dark);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .mission-content h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .mission-content p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .mission-image img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* 5. Main Featured Article Section */
+        .article-section {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .article-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background-color: var(--bg-sand);
+            padding: 60px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--bg-sand-dark);
+        }
+
+        .article-container h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 24px;
+            font-weight: 900;
+            line-height: 1.3;
+        }
+
+        .article-container h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-top: 36px;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .article-container p {
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            line-height: 1.9;
+        }
+
+        .article-container ul {
+            margin: 20px 0;
+            padding-right: 24px;
+        }
+
+        .article-container li {
+            margin-bottom: 12px;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+
+        .article-container a {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: underline;
+            transition: var(--transition);
+        }
+
+        .article-container a:hover {
+            color: var(--accent);
+        }
+
+        /* 6. Core Features & Key Value Grid */
+        .features-section {
+            padding: 100px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--white);
+            padding: 40px 30px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--bg-sand-dark);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .feature-card h4 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* 7. Visual Breakdown / Step-by-Step Architecture Guide */
+        .steps-section {
+            padding: 100px 0;
+            background-color: var(--bg-sand-dark);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .step-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: var(--radius-md);
+            position: relative;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent);
+            color: var(--text-dark);
+            font-weight: 900;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .step-card h5 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .step-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* 8. Comprehensive Comparison Table / Value Matrix */
+        .comparison-section {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .comparison-table-wrapper {
+            overflow-x: auto;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--bg-sand-dark);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            background-color: var(--white);
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--bg-sand-dark);
+        }
+
+        .comparison-table th {
+            background-color: var(--primary);
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: var(--bg-sand);
+        }
+
+        .comparison-table td:nth-child(2) {
+            color: var(--primary);
+            font-weight: 700;
+            background-color: rgba(245, 158, 11, 0.05);
+        }
+
+        .check-icon {
+            color: #10b981;
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        .cross-icon {
+            color: #ef4444;
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        /* 9. Interactive FAQ Section */
+        .faq-section {
+            padding: 100px 0;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: var(--white);
+            margin-bottom: 16px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--bg-sand-dark);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-question {
+            padding: 20px 24px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 24px;
+            color: var(--text-muted);
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 0 24px 20px 24px;
+        }
+
+        /* 10. Expert Tips & Best Practices Cards */
+        .tips-section {
+            padding: 100px 0;
+            background-color: var(--bg-sand-dark);
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .tip-card {
+            background-color: var(--white);
+            padding: 35px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border-right: 5px solid var(--accent);
+        }
+
+        .tip-card h4 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .tip-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* 11. User Feedback & Testimonials Showcase */
+        .testimonials-section {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--bg-sand);
+            padding: 35px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--bg-sand-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .testimonial-author h5 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .testimonial-author span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* 12. Highlighted Resource Banner / Quick Action Callout */
+        .banner-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .banner-content h3 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 16px;
+            color: var(--white);
+        }
+
+        .banner-content p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* 13. Functional Contact / Consultation Form Section */
+        .contact-section {
+            padding: 100px 0;
+        }
+
+        .contact-card {
+            max-width: 750px;
+            margin: 0 auto;
+            background-color: var(--white);
+            padding: 50px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--bg-sand-dark);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--bg-sand-dark);
+            border-radius: var(--radius-md);
+            background-color: var(--bg-sand);
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+        }
+
+        .form-textarea {
+            height: 140px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            width: 100%;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 16px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .form-submit:hover {
+            background-color: var(--primary-light);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* 14. Comprehensive Footer */
+        .footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 80px 0 30px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-about h4 {
+            font-size: 1.4rem;
+            color: var(--accent);
+            margin-bottom: 16px;
+            font-weight: 800;
+        }
+
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .footer-links h5 {
+            font-size: 1.1rem;
+            color: var(--white);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-grid, .mission-card {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .features-grid, .tips-grid, .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-cta {
+                display: none;
+            }
+            .mobile-toggle {
+                display: block;
+            }
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            .features-grid, .tips-grid, .testimonials-grid, .steps-grid, .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .article-container, .contact-card, .mission-card {
+                padding: 30px 20px;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Modern Sticky Navigation Bar -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="nav-logo">منصة التحكيم <span>والتسويات</span></a>
+            <ul class="nav-links">
+                <li><a href="#mission">عن المنصة</a></li>
+                <li><a href="#article">المقال الرئيسي</a></li>
+                <li><a href="#features">المميزات</a></li>
+                <li><a href="#steps">آلية العمل</a></li>
+                <li><a href="#comparison">المقارنة</a></li>
+                <li><a href="#faq">الأسئلة الشائعة</a></li>
+            </ul>
+            <a href="#contact" class="nav-cta">استشارة قانونية</a>
+            <button class="mobile-toggle" aria-label="القائمة">☰</button>
+        </div>
+    </header>
+
+    <!-- 2. Dynamic Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span>⚖️</span> منصة التحكيم التجاري المعتمدة
+                </div>
+                <h1 class="hero-title">كيف يستفيد المستثمرون من التحكيم لفض المنازعات التجارية؟</h1>
+                <p class="hero-description">اكتشف الطرق البديلة الحديثة لحل النزاعات التجارية بسرعة وسرية تامة لضمان استقرار مشاريعك الاستثمارية وحمايتها وفق أعلى المعايير القانونية.</p>
+                <div class="hero-buttons">
+                    <a href="#article" class="btn-primary">قراءة المقال الشامل</a>
+                    <a href="#contact" class="btn-secondary">تواصل مع الخبراء</a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80" alt="قاعة تحكيم واستشارات تجارية" class="hero-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Quick Stats & Achievements Grid -->
+    <section class="stats-section">
+        <div class="container stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">+98%</div>
+                <div class="stat-label">نسبة نجاح تسوية النزاعات</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4 أضعاف</div>
+                <div class="stat-label">أسرع من المحاكم التقليدية</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">+500</div>
+                <div class="stat-label">قضية تم تسويتها بنجاح</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">سرية وخصوصية مطلقة</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Platform Overview / Editorial Mission Section -->
+    <section id="mission" class="mission-section">
+        <div class="container">
+            <h2 class="section-title">عن المنصة ورؤيتنا الاستراتيجية</h2>
+            <p class="section-subtitle">نسعى لتوفير بيئة تجارية واستثمارية آمنة عبر نشر الوعي القانوني وتوفير حلول بديلة لفض النزاعات</p>
+            <div class="mission-card">
+                <div class="mission-content">
+                    <h3>رؤية رائدة لحماية استثماراتك التجارية</h3>
+                    <p>تعتبر منصة التحكيم والتسويات مرجعاً أساسياً للمستثمرين ورواد الأعمال الساعين لتأمين عقودهم التجارية ضد التعقيدات القضائية الطويلة. نحن نؤمن بأن الوقت هو رأس مال المستثمر.</p>
+                    <p>من خلال نخبة من الخبراء والمحكمين المعتمدين، نقدم إرشادات دقيقة وتحليلات عميقة تساعد الشركات على صياغة شروط تحكيم محكمة تضمن حقوقهم المالية والقانونية بفعالية قصوى.</p>
+                    <a href="#contact" class="btn-primary" style="display: inline-block; margin-top: 10px;">احصل على استشارة فورية</a>
+                </div>
+                <div class="mission-image">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" alt="التخطيط القانوني واستراتيجيات الاستثمار">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Main Featured Article Section -->
+    <section id="article" class="article-section">
+        <div class="container">
+            <article class="article-container">
+                <h2>كيف يستفيد المستثمرون من التحكيم لفض المنازعات التجارية؟</h2>
+                
+                <p>يسلط المقال الضوء على وسائل فض المنازعات البديلة عن المحاكم التقليدية، حيث تواجه البيئة الاستثمارية المعاصرة تحديات متزايدة تتطلب حلولاً قانونية مرنة وسريعة. لم يعد رأس المال يتحمل بطء إجراءات التقاضي التقليدي، مما جعل اللجوء إلى الوسائل البديلة ضرورة حتمية لكل مستثمر ذكي يطمح لحماية مشاريعه.</p>
+
+                <h3>1. مزايا التحكيم التجاري من حيث السرعة والسرية وتخصص التحكيم</h3>
+                <p>يمتاز التحكيم التجاري بمجموعة من الخصائص الفريدة التي تجعله الخيار الأول للشركات الكبرى. أولاً، السرعة الفائقة؛ إذ تتم تسوية النزاعات في غضون أسابيع معدودة مقارنة بسنوات المحاكم. ثانياً، السرية التامة، حيث لا تُعقد جلسات التحكيم علنية ولا تُنشر الأحكام، مما يحمي السمعة التجارية للشركات. ثالثاً، تخصص المحكمين المختارين للنزاع، مما يضمن فهماً دقيقاً للتعقيدات الفنية والمالية للمعاملات التجارية.</p>
+                <p>وللمزيد من التفاصيل حول الأطر التنظيمية، يمكنك الاطلاع على <a href="https://ar.wikipedia.org/wiki/%D8%AA%D8%AD%D9%83%D9%8A%D9%85_%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A" target="_blank" rel="noopener">موسوعة ويكيبيديا حول التحكيم التجاري</a> و <a href="https://www.moj.gov.sa" target="_blank" rel="noopener">وزارة العدل السعودية</a> لمعرفة الأنظمة القضائية ذات الصلة.</p>
+
+                <h3>2. كيفية إدراج شرط التحكيم في العقود التجارية وإجراءات التنفيذ</h3>
+                <p>لا يقتصر نجاح عملية التحكيم على مرحلة النزاع فحسب، بل يبدأ منذ صياغة العقد. إن إدراج "شرط تحكيم" صريح وواضح يحدد عدد المحكمين، لغة التحكيم، ومقرّه، يجنب الأطراف الكثير من الإشكالات الإجرائية المستقبليّة. وعند صدور حكم التحكيم، فإنه يحظى بقوة تنفيذية معترف بها دولياً ומحلية، مما يسهل استرداد الحقوق المالية بكفاءة عالية دون تعقيدات تنفيذ الأحكام القضائية العادية.</p>
+
+                <h3>3. دور الفريق المتخصص في حماية الاستثمارات التجارية</h3>
+                <p>لضمان أعلى درجات الأمان القانوني، يوفر فريقنا <a href="https://dammamlawfirm.com/services/disputes-litigation/arbitration/" target="_blank">خدمات التحكيم التجاري بالدمام</a> لضمان حماية الاستثمارات التجارية المحلية والدولية، وتقديم التمثيل القانوني الاحترافي وصياغة العقود الاستراتيجية التي تدرأ النزاعات قبل وقوعها وتضمن التعامل السليم مع أي طارئ تعاقدي.</p>
+
+                <h3>خاتمة</h3>
+                <p>يخلص المقال إلى أن شرط التحكيم المحكم يوفر حماية فائقة للمشاريع الضخمة، ويعزز من ثقة المستثمرين المحليين والأجانب في البيئة الاقتصادية، مما يجعله الأداة الأقوى لإدارة المخاطر التجارية في العصر الحديث.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- 6. Core Features & Key Value Grid -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <h2 class="section-title">المميزات والقيم الجوهرية لمنصتنا</h2>
+            <p class="section-subtitle">نقدم لك حزمة متكاملة من الخدمات القانونية المصممة خصيصاً لتلبية احتياجات الشركات والمستثمرين</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h4>سرعة إنجاز القضايا</h4>
+                    <p>اختصار زمني هائل عبر إجراءات مرنة ومقننة تمنع تعطيل التدفقات النقدية للمشاريع.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h4>سرية تجارية مطلقة</h4>
+                    <p>حماية كاملة لأسرار الشركة وبيانات العملاء المالية والتعاقدية من التداول العام.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h4>خبراء ومحكمون معتمدون</h4>
+                    <p>نخبة من المتخصصين القانونيين ذوي الخبرة العميقة في مختلف القطاعات التجارية والصناعية.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h4>صياغة محكمة للعقود</h4>
+                    <p>بناء بنود وشروط تحكيم واضحة وقابلة للتنفيذ الفوري تمنع النزاعات قبل حدوثها.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h4>معايير دولية ومحلية</h4>
+                    <p>الالتزام بأحدث القواعد والنظم المعمول بها في مراكز التحكيم الإقليمية والدولية.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💼</div>
+                    <h4>استشارات استثمارية مخصصة</h4>
+                    <p>دراسة متعمقة للمخاطر التعاقدية وتقديم حلول وقائية مخصصة للمستثمرين.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Visual Breakdown / Step-by-Step Architecture Guide -->
+    <section id="steps" class="steps-section">
+        <div class="container">
+            <h2 class="section-title">دليل خطوة بخطوة لعملية التحكيم</h2>
+            <p class="section-subtitle">منهجية واضحة ومدروسة لضمان إدارة النزاعات التجارية بكفاءة وشفافية تامة</p>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h5>مراجعة العقد والنزاع</h5>
+                    <p>دراسة مستندات التعاقد وشرط التحكيم وتقييم الموقف القانوني للطرفين بدقة.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h5>تقديم طلب التحكيم</h5>
+                    <p>صياغة وتقديم طلب التحكيم الرسمي وتحديد النطاق القانوني والمطالبات المالية.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h5>جلسات المداولة والنقاش</h5>
+                    <p>عقد الجلسات الاستماع واستعراض الأدلة والمستندات الفنية بحضور الأطراف.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">04</div>
+                    <h5>صدور وصيغة التنفيذ</h5>
+                    <p>إصدار حكم التحكيم الملزم واتخاذ الإجراءات القانونية لاعتماده وتسهيل تنفيذه.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Comprehensive Comparison Table / Value Matrix -->
+    <section id="comparison" class="comparison-section">
+        <div class="container">
+            <h2 class="section-title">جدول المقارنة الشامل: التحكيم مقابل المحاكم التقليدية</h2>
+            <p class="section-subtitle">اكتشف الفروق الجوهرية التي تجعل التحكيم الخيار المفضل للشركات والمستثمرين</p>
+            <div class="comparison-table-wrapper">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>وجه المقارنة</th>
+                            <th>منصة التحكيم والتسويات</th>
+                            <th>المحاكم التقليدية</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>سرعة الإجراءات والبت في النزاع</td>
+                            <td><span class="check-icon">✓</span> سريعة جداً (أسابيع معدودة)</td>
+                            <td><span class="cross-icon">✕</span> بطيئة (تستغرق سنوات)</td>
+                        </tr>
+                        <tr>
+                            <td>السرية والخصوصية للبيانات</td>
+                            <td><span class="check-icon">✓</span> سرية تامة وحماية للسمعة</td>
+                            <td><span class="cross-icon">✕</span> جلسات علنية ومعلنة</td>
+                        </tr>
+                        <tr>
+                            <td>تخصص المحكمين والفنيين</td>
+                            <td><span class="check-icon">✓</span> خبراء متخصصون في قطاع النزاع</td>
+                            <td><span class="cross-icon">✕</span> قضاة عامون غير متخصصين تقنياً</td>
+                        </tr>
+                        <tr>
+                            <td>مرونة اختيار مكان ولغة التحكيم</td>
+                            <td><span class="check-icon">✓</span> اختيار حر يناسب الطرفين</td>
+                            <td><span class="cross-icon">✕</span> مقيدة بمقر المحكمة ومقرراتها</td>
+                        </tr>
+                        <tr>
+                            <td>سهولة التنفيذ المحلي والدولي</td>
+                            <td><span class="check-icon">✓</span> مدعوم باتفاقيات دولية (نيويورك)</td>
+                            <td><span class="cross-icon">✕</span> يتطلب إجراءات إضافية معقدة دولياً</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Interactive FAQ Section -->
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <h2 class="section-title">الأسئلة الشائعة حول التحكيم التجاري</h2>
+            <p class="section-subtitle">إجابات شافية لأبرز الاستفسارات القانونية التي تدور في ذهن المستثمرين ورواة الأعمال</p>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">ما هو الفرق الأساسي بين التقاضي والتحكيم التجاري؟</div>
+                    <div class="faq-answer">التقاضي يتم عبر المحاكم الحكومية العامة ويتميز بالعلنية وبطء الإجراءات، بينما التحكيم هو وسيلة اختيارية خاصة يتم اللجوء إليها باتفاق الأطراف، ويتميز بالسرعة والسرية وتخصص المحكمين.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">هل حكم التحكيم ملزم وقابل للتنفيذ قانونياً؟</div>
+                    <div class="faq-answer">نعم، أحكام التحكيم الصادرة وفق الأصول النظامية تعتبر ملزمة للأطراف وتحظى بقوة تنفيذية شبيهة بالأحكام القضائية النهائية، ويتم تنفيذها عبر الدوائر التنفيذية المختصة.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">كيف يمكنني إدراج شرط التحكيم في عقودي التجارية؟</div>
+                    <div class="faq-answer">يمكن صياغة بند بسيط وواضح في نهاية العقد ينص على أن أي نزاع ينشأ عن تفسير أو تنفيذ العقد يتم حله عن طريق التحكيم وفق قواعد المنصة، ونحن نساعدك في صياغته باحترافية.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">ما هي تكلفة إجراءات التحكيم مقارنة بالمحاكم؟</div>
+                    <div class="faq-answer">على الرغم من أن أتعاب المحكمين تكون مدفوعة، إلا أنها توفر على الشركات خسائر مالية ضخمة ناتجة عن تعطل رأس المال وتأخر الفصل في القضايا لسنوات طويلة في المحاكم.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Expert Tips & Best Practices Cards -->
+    <section class="tips-section">
+        <div class="container">
+            <h2 class="section-title">نصائح وإرشادات قانونية لمديري الشركات</h2>
+            <p class="section-subtitle">أفضل الممارسات القانونية لتجنب النزاعات وحماية عقودك التجارية من المخاطر المستقبلية</p>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h4>لا تهمل صياغة شرط التحكيم</h4>
+                    <p>تأكد دائماً من مراجعة بند تسوية النزاعات مع مستشار قانوني مختص قبل توقيع أي عقد استثماري طويل الأجل.</p>
+                </div>
+                <div class="tip-card">
+                    <h4>توثيق كافة المستندات والتعديلات</h4>
+                    <p>احتفظ بسجلات كتابية ورقمية لكافة المراسلات والتعديلات الفنية لضمان وجود أدلة قوية في حال نشوب أي خلاف.</p>
+                </div>
+                <div class="tip-card">
+                    <h4>التقييم المبكر للمخاطر</h4>
+                    <p>قم بتحليل المخاطر المحتملة للمشروع وضع خطط بديلة للتعامل مع أي تعثر محتمل من قِبل الشركاء أو المقاولين.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. User Feedback & Testimonials Showcase -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title">آراء العملاء والمستثمرين</h2>
+            <p class="section-subtitle">شهادات حية من شركات ومستثمرين استفادوا من خدماتنا في تسوية نزاعاتهم التجارية</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"بفضل خبرة الفريق والتحكيم الاحترافي، تمكنا من استرداد مستحقاتنا المالية المعلقة خلال أسابيع قليلة دون الإضرار بسمعتنا التجارية في السوق."</p>
+                    <div class="testimonial-author">
+                        <h5>مهند الشمري</h5>
+                        <span>المدير التنفيذي لشركة مقاولات كبرى</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"الاستشارة القانونية وصياغة بنود التحكيم التي تلقناها وفرت علينا نزاعات معقدة كانت ستكلفنا الكثير من الجهد والمال. أنصح بالتعامل معهم بشدة."</p>
+                    <div class="testimonial-author">
+                        <h5>سارة القحطاني</h5>
+                        <span>رائدة أعمال ومستثمرة عقارية</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"السرية والاحترافية والسرعة في الإنجاز هي أبرز ما يميز هذه المنصة. تجربة استثنائية بكل ما تحمله الكلمة من معنى."</p>
+                    <div class="testimonial-author">
+                        <h5>فيصل الدوسري</h5>
+                        <span>مدير تنفيذي لمجموعة تجارية</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. Highlighted Resource Banner / Quick Action Callout -->
+    <section class="banner-section">
+        <div class="container banner-content">
+            <h3>هل تواجه نزاعاً تجارياً أو ترغب في تأمين عقودك القادمة؟</h3>
+            <p>فريقنا من الخبراء والمحكمين القانونيين جاهز لتقديم الدعم الفوري ومراجعة عقودك بدقة لضمان أقصى درجات الحماية الاستثمارية.</p>
+            <a href="#contact" class="btn-primary" style="background-color: var(--accent); color: var(--text-dark);">احجز استشارتك القانونية الآن</a>
+        </div>
+    </section>
+
+    <!-- 13. Functional Contact / Consultation Form Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">نموذج التواصل والاستشارة القانونية</h2>
+            <p class="section-subtitle">املأ النموذج أدناه وسيتواصل معك أحد خبرائنا القانونيين في أسرع وقت ممكن</p>
+            <div class="contact-card">
+                <form id="consultationForm">
+                    <div class="form-group">
+                        <label class="form-label" for="fullName">الاسم الكامل / اسم الشركة</label>
+                        <input type="text" id="fullName" class="form-input" placeholder="أدخل اسمك أو اسم شركتك" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" class="form-input" placeholder="name@company.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="phone">رقم الجوال</label>
+                        <input type="tel" id="phone" class="form-input" placeholder="05xxxxxxxx" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="message">تفاصيل الاستشارة أو النزاع التجاري</label>
+                        <textarea id="message" class="form-textarea" placeholder="اكتب نبذة مختصرة عن استشارتك أو طبيعة النزاع..." required></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">إرسال طلب الاستشارة</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 14. Comprehensive Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h4>منصة التحكيم والتسويات</h4>
+                    <p>المرجع الأول للمستثمرين والشركات في حل النزاعات التجارية بالطرق البديلة السريعة والآمنة، لضمان بيئة استثمارية مستقرة ومزدهرة وفق أعلى المعايير القانونية.</p>
+                </div>
+                <div class="footer-links">
+                    <h5>روابط سريعة</h5>
+                    <ul>
+                        <li><a href="#mission">عن المنصة</a></li>
+                        <li><a href="#article">المقال الرئيسي</a></li>
+                        <li><a href="#features">المميزات</a></li>
+                        <li><a href="#comparison">المقارنة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h5>الخدمات القانونية</h5>
+                    <ul>
+                        <li><a href="#contact">تسوية المنازعات التجارية</a></li>
+                        <li><a href="#contact">صياغة ومراجعة العقود</a></li>
+                        <li><a href="#contact">التحكيم المؤسسي</a></li>
+                        <li><a href="#contact">الاستشارات الاستثمارية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h5>تواصل معنا</h5>
+                    <ul>
+                        <li><a href="#contact">الدمام، المملكة العربية السعودية</a></li>
+                        <li><a href="mailto:info@adrsaudihub.com">info@adrsaudihub.com</a></li>
+                        <li><a href="tel:+966500000000">+966 50 000 0000</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة © 2026 منصة التحكيم والتسويات (adrsaudihub).</p>
+                <p>سياسة الخصوصية والشروط والأحكام</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Minimal Vanilla JS for Interactivity -->
+    <script>
+        // FAQ Accordion Toggle
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Close all items
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Mobile Menu Toggle
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                if (navLinks.style.display === 'flex') {
+                    navLinks.style.display = 'none';
+                } else {
+                    navLinks.style.display = 'flex';
+                    navLinks.style.flexDirection = 'column';
+                    navLinks.style.position = 'absolute';
+                    navLinks.style.top = '80px';
+                    navLinks.style.right = '0';
+                    navLinks.style.left = '0';
+                    navLinks.style.backgroundColor = 'var(--bg-sand)';
+                    navLinks.style.padding = '20px';
+                    navLinks.style.boxShadow = 'var(--shadow-md)';
+                }
+            });
+        }
+
+        // Form Submission Simulation
+        const form = document.getElementById('consultationForm');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('شكراً لتواصلك معنا! تم إرسال طلب استشارتك بنجاح وسيتواصل معك فريقنا المختص قريباً.');
+                form.reset();
+            });
+        }
+    </script>
+</body>
+</html>
